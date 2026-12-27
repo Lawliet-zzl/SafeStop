@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safestop"
+version = "0.1.0"
+description = "Safe early-stopping calibration, nested depth budgeting, and zero-rerun parser transfer for frozen reasoning language models."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+]
+
+[project.optional-dependencies]
+llm = [
+    "torch>=2.1.0",
+    "transformers>=4.45.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["safestop*"]
